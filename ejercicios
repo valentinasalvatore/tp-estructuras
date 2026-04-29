@@ -1,0 +1,62 @@
+class Nodo:
+    def __init__(self, valor):
+        self.valor = valor
+        self.izquierdo = None
+        self.derecho = None
+
+
+def insertar(nodo, valor):
+    if nodo is None:
+        return Nodo(valor)
+    
+    if valor < nodo.valor:
+        nodo.izquierdo = insertar(nodo.izquierdo, valor)
+    else:
+        nodo.derecho = insertar(nodo.derecho, valor)
+    
+    return nodo
+
+
+def recorrido_preorden(nodo):
+    resultado = []
+    
+    def recorrer(n):
+        if n is None:
+            return
+        
+        resultado.append(n.valor)
+        recorrer(n.izquierdo)
+        recorrer(n.derecho)
+    
+    recorrer(nodo)
+    return resultado
+
+
+def recorrido_inorden(nodo):
+    resultado = []
+    
+    def recorrer(n):
+        if n is None:
+            return
+        
+        recorrer(n.izquierdo)
+        resultado.append(n.valor)
+        recorrer(n.derecho)
+    
+    recorrer(nodo)
+    return resultado
+
+
+def recorrido_postorden(nodo):
+    resultado = []
+    
+    def recorrer(n):
+        if n is None:
+            return
+        
+        recorrer(n.izquierdo)
+        recorrer(n.derecho)
+        resultado.append(n.valor)
+    
+    recorrer(nodo)
+    return resultado
